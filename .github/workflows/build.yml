@@ -37,12 +37,34 @@ jobs:
           restore-keys: ${{ runner.os }}-gradle-
 
       - name: 编译模组
+        id: compile
         run: ./gradlew build --stacktrace --no-daemon
 
       - name: 上传 jar 为 Artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: fission-m1-jar
           path: build/libs/*.jar
           if-no-files-found: error
+          retention-days: 90
+
+      # 把海外下载好的整套依赖打包上传，供国内沙箱拉回本地编译
+      # 即使编译失败也上传（依赖已经下全），if: always()
+      - name: 打包依赖缓存
+        if: always()
+        run: |
+          mkdir -p ci-artifacts
+          tar czf ci-artifacts/gradle-home.tar.gz -C "$HOME" .gradle \
+            --exclude='.gradle/daemon' --exclude='.gradle/workers' --exclude='.gradle/native' || true
+          (cd "$GITHUB_WORKSPACE" && tar czf ci-artifacts/build-dir.tar.gz build) || true
+          ls -lh ci-artifacts/
+
+      - name: 上传依赖缓存
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-deps
+          path: ci-artifacts/*.tar.gz
+          if-no-files-found: warn
           retention-days: 90
