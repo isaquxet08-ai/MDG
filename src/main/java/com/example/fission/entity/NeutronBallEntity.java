@@ -36,7 +36,9 @@ public class NeutronBallEntity extends ThrowableItemProjectile {
     private int bounceCount = 0;
 
     // ---- 构造函数 ----
-    public NeutronBallEntity(EntityType<? extends NeutronBallEntity> type, Level level) {
+    // 构造器第一参数必须是精确泛型 EntityType<NeutronBallEntity>，
+    // 才能匹配 EntityType.Builder.of(EntityType.EntityFactory<T>, ...) 的工厂签名
+    public NeutronBallEntity(EntityType<NeutronBallEntity> type, Level level) {
         super(type, level);
     }
 
@@ -87,21 +89,23 @@ public class NeutronBallEntity extends ThrowableItemProjectile {
     }
 
     // ---- 投掷物物品（仅用于渲染/回收，不参与 fission 逻辑） ----
+    // MC 1.21：ThrowableItemProjectile 的抽象方法名为 getDefaultItem()
     @Override
-    protected ItemStack getDefaultPickupItem() {
+    protected ItemStack getDefaultItem() {
         return ItemStack.EMPTY; // 中子球不掉落，避免刷物品
     }
 
     // ---- 命中：弹起 + 分裂 ----
     @Override
     protected void onHit(HitResult result) {
-        // 超上限直接清除，不分裂（M1 全局上限）
-        if (!NeutronLimits.canSpawn(this.level())) {
-            this.discard();
-            return;
-        }
-        Vec3 impact = result.getLocation();
+        // 仅在服务端处理分裂逻辑（canSpawn 需要 ServerLevel）
         if (this.level() instanceof ServerLevel server) {
+            // 超上限直接清除，不分裂（M1 全局上限）
+            if (!NeutronLimits.canSpawn(server)) {
+                this.discard();
+                return;
+            }
+            Vec3 impact = result.getLocation();
             NeutronSplit.onNeutronHit(server, this, impact, this.getGeneration(), this.bounceCount);
         }
         this.discard();

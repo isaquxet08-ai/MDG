@@ -16,8 +16,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * 一键清除世界内所有中子投掷物，并复位 SCRAM 状态。
  * 反馈文本走 lang key（command.fission.purge），不写死。
  */
-// RegisterCommandsEvent 发布在 NeoForge.EVENT_BUS（FORGE bus），不是 MOD bus
-@EventBusSubscriber(modid = FissionMod.MODID, bus = EventBusSubscriber.Bus.FORGE)
+// RegisterCommandsEvent 发布在 NeoForge.EVENT_BUS；NeoForge 21 中该总线枚举名为 GAME（旧版 FORGE 已改名）
+@EventBusSubscriber(modid = FissionMod.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class FissionCommands {
     private FissionCommands() {}
 

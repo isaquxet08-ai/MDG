@@ -55,7 +55,10 @@ public class NeutronBallRenderer extends EntityRenderer<NeutronBallEntity> {
 
     private static void vertex(VertexConsumer vc, Matrix4f m,
                                float x, float y, float u, float v, int light) {
-        vc.vertex(m, x, y, 0f)
+        // MC 1.21：VertexConsumer 移除了 vertex(Matrix4f, float, float, float)。
+        // 手动用矩阵变换出世界坐标，再走 vertex(double,double,double)。
+        org.joml.Vector4f pos = new org.joml.Vector4f(x, y, 0f, 1f).mul(m);
+        vc.vertex(pos.x, pos.y, pos.z)
           .color(1f, 1f, 1f, 1f)
           .uv(u, v)
           .overlayCoords(0, 10)

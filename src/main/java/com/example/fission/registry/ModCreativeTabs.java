@@ -6,8 +6,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.RegistryObject;
 
 /** M1 创造模式物品栏：Fission Engineering。 */
 public final class ModCreativeTabs {
@@ -16,7 +16,7 @@ public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FissionMod.MODID);
 
-    public static final RegistryObject<CreativeModeTab> FISSION = TABS.register("fission",
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FISSION = TABS.register("fission",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.fission"))
                     .icon(() -> new ItemStack(ModItems.NEUTRON_ORB.get()))

@@ -24,7 +24,7 @@ public final class ModDispenserBehaviors {
                     @Override
                     protected ItemStack execute(BlockSource source, ItemStack stack) {
                         Level level = source.level();
-                        Direction facing = source.blockState().getValue(DispenserBlock.FACING);
+                        Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
                         Vec3 center = Vec3.atCenterOf(source.pos());
 
                         // 从发射器口偏出一格生成，避免立刻撞到自身方块
