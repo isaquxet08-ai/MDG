@@ -1,0 +1,7 @@
+{
+  "itemGroup.fission": "核工程",
+  "item.fission.neutron_orb": "中子球",
+  "block.fission.uranium_235_block": "铀-235 方块",
+  "entity.fission.neutron_ball": "中子",
+  "command.fission.purge": "已清除世界中的 %s 个中子。"
+}

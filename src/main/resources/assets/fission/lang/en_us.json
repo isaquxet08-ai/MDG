@@ -1,0 +1,7 @@
+{
+  "itemGroup.fission": "Fission Engineering",
+  "item.fission.neutron_orb": "Neutron Orb",
+  "block.fission.uranium_235_block": "Uranium-235 Block",
+  "entity.fission.neutron_ball": "Neutron",
+  "command.fission.purge": "Purged %s neutron(s) from the world."
+}

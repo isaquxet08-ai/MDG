@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "fission:block/uranium_235_block" }
+  }
+}
