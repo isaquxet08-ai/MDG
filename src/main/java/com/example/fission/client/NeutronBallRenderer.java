@@ -61,7 +61,7 @@ public class NeutronBallRenderer extends EntityRenderer<NeutronBallEntity> {
         vc.addVertex(pos.x, pos.y, pos.z);
         vc.setColor(1f, 1f, 1f, 1f);
         vc.setUv(u, v);
-        vc.setOverlay(0, 10);
+        vc.setOverlay(0);
         vc.setLight(light);
         vc.setNormal(0f, 0f, 1f);
     }
