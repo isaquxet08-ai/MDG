@@ -17,7 +17,10 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<NeutronBallEntity>> NEUTRON_BALL =
             ENTITIES.register("neutron_ball", () ->
-                    EntityType.Builder.of(NeutronBallEntity::new, MobCategory.MISC)
+                    EntityType.Builder.<NeutronBallEntity>of(
+                                    (EntityType<NeutronBallEntity> type, net.minecraft.world.level.Level level) ->
+                                            new NeutronBallEntity(type, level),
+                                    MobCategory.MISC)
                             .sized(0.25f, 0.25f)
                             .clientTrackingRange(8)
                             .updateInterval(1)

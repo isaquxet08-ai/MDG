@@ -11,7 +11,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -89,10 +91,10 @@ public class NeutronBallEntity extends ThrowableItemProjectile {
     }
 
     // ---- 投掷物物品（仅用于渲染/回收，不参与 fission 逻辑） ----
-    // MC 1.21：ThrowableItemProjectile 的抽象方法名为 getDefaultItem()
+    // MC 1.21：ThrowableItemProjectile 的抽象方法为 protected abstract Item getDefaultItem()
     @Override
-    protected ItemStack getDefaultItem() {
-        return ItemStack.EMPTY; // 中子球不掉落，避免刷物品
+    protected Item getDefaultItem() {
+        return Items.AIR; // 中子球无对应掉落物，返回 AIR 避免刷物品
     }
 
     // ---- 命中：弹起 + 分裂 ----
