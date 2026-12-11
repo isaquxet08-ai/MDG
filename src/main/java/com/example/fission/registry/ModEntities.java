@@ -24,5 +24,7 @@ public final class ModEntities {
                             .sized(0.25f, 0.25f)
                             .clientTrackingRange(8)
                             .updateInterval(1)
-                            .build(null));
+                            // MC 1.21 的 build(String) 需要合法注册名做 datafixer choice type 查询；
+                            // 传 null 会在 ResourceLocation.tryParse 处 NPE。
+                            .build(FissionMod.MODID + ":neutron_ball"));
 }
