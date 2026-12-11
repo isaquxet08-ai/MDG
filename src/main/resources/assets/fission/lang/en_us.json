@@ -3,5 +3,11 @@
   "item.fission.neutron_orb": "Neutron Orb",
   "block.fission.uranium_235_block": "Uranium-235 Block",
   "entity.fission.neutron_ball": "Neutron",
-  "command.fission.purge": "Purged %s neutron(s) from the world."
+  "command.fission.purge": "Purged %s neutron(s) from the world.",
+  "item.fission.wrench": "Wrench",
+  "item.fission.portable_emp": "Portable EMP",
+  "item.fission.geiger_counter": "Geiger Counter",
+  "item.fission.decontamination_spray": "Decontamination Spray",
+  "item.fission.access_rod": "Access Rod",
+  "item.fission.fuel_rod": "Fuel Rod"
 }

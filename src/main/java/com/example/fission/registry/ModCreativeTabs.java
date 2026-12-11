@@ -21,10 +21,17 @@ public final class ModCreativeTabs {
                     .title(Component.translatable("itemGroup.fission"))
                     .icon(() -> new ItemStack(ModItems.NEUTRON_ORB.get()))
                     .displayItems((params, output) -> {
+                        // M1 裂变核心
                         output.accept(ModItems.NEUTRON_ORB.get());
                         output.accept(ModItems.URANIUM_235_BLOCK_ITEM.get());
-                        // 附赠发射器，方便实机测试发射中子球
                         output.accept(Items.DISPENSER);
+                        // 6 件核工程工具/设备
+                        output.accept(ModItems.WRENCH.get());
+                        output.accept(ModItems.PORTABLE_EMP.get());
+                        output.accept(ModItems.GEIGER_COUNTER.get());
+                        output.accept(ModItems.DECONTAMINATION_SPRAY.get());
+                        output.accept(ModItems.ACCESS_ROD.get());
+                        output.accept(ModItems.FUEL_ROD.get());
                     })
                     .build());
 }

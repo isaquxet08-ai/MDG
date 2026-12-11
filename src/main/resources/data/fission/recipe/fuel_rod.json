@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "U",
+    "U",
+    "U"
+  ],
+  "key": {
+    "U": {
+      "item": "fission:uranium_235_block"
+    }
+  },
+  "result": {
+    "item": "fission:fuel_rod",
+    "count": 3
+  }
+}

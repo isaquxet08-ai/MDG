@@ -3,5 +3,11 @@
   "item.fission.neutron_orb": "中子球",
   "block.fission.uranium_235_block": "铀-235 方块",
   "entity.fission.neutron_ball": "中子",
-  "command.fission.purge": "已清除世界中的 %s 个中子。"
+  "command.fission.purge": "已清除世界中的 %s 个中子。",
+  "item.fission.wrench": "板手",
+  "item.fission.portable_emp": "便携 EMP",
+  "item.fission.geiger_counter": "盖革计数器",
+  "item.fission.decontamination_spray": "去污喷雾剂",
+  "item.fission.access_rod": "权限棒",
+  "item.fission.fuel_rod": "燃料棒"
 }
