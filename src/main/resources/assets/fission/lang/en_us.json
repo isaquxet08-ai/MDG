@@ -9,5 +9,9 @@
   "item.fission.geiger_counter": "Geiger Counter",
   "item.fission.decontamination_spray": "Decontamination Spray",
   "item.fission.access_rod": "Access Rod",
-  "item.fission.fuel_rod": "Fuel Rod"
+  "item.fission.fuel_rod": "Fuel Rod",
+  "chat.fission.emp_released": "[SYSTEM] EMP released - %d neutron(s) destroyed",
+  "chat.fission.radiation_high": "[RADIATION] Dose rate: ELEVATED",
+  "chat.fission.access_granted": "[ACCESS GRANTED] Welcome, Senior Engineer",
+  "chat.fission.access_denied": "[ACCESS DENIED] Insufficient clearance"
 }

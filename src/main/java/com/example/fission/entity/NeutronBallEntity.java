@@ -90,11 +90,14 @@ public class NeutronBallEntity extends ThrowableItemProjectile {
         this.tickCount = tag.getInt("LifeTicks");
     }
 
-    // ---- 投掷物物品（仅用于渲染/回收，不参与 fission 逻辑） ----
+    // ---- 投掷物物品（渲染 sprite 来源） ----
     // MC 1.21：ThrowableItemProjectile 的抽象方法为 protected abstract Item getDefaultItem()
+    // 【渲染修复】原版雪球用 ThrownItemRenderer 渲染 getItem() 的物品 sprite。
+    // 之前返回 AIR 导致"画空气"不可见；改为返回雪球物品，完全复用原版雪球外观。
+    // 中子球命中后直接 discard()，不走掉落物逻辑，所以不会刷雪球。
     @Override
     protected Item getDefaultItem() {
-        return Items.AIR; // 中子球无对应掉落物，返回 AIR 避免刷物品
+        return Items.SNOWBALL;
     }
 
     // ---- 命中：弹起 + 分裂 ----

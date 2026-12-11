@@ -9,5 +9,9 @@
   "item.fission.geiger_counter": "盖革计数器",
   "item.fission.decontamination_spray": "去污喷雾剂",
   "item.fission.access_rod": "权限棒",
-  "item.fission.fuel_rod": "燃料棒"
+  "item.fission.fuel_rod": "燃料棒",
+  "chat.fission.emp_released": "[系统] 电磁脉冲已释放 · 摧毁 %d 个中子",
+  "chat.fission.radiation_high": "[辐射检测] 剂量率: 偏高",
+  "chat.fission.access_granted": "[认证通过] 欢迎，高级工程师",
+  "chat.fission.access_denied": "[拒绝访问] 权限等级不足"
 }
